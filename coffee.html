@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>رند كافي | قهوة مختصة</title>
+<meta name="claude:search" content="موقع مقهى قهوة مختصة بتصميم احترافي باللغتين العربية والإنجليزية. يتصفح الزائر قائمة المشروبات ويضيفها إلى السلة، ويغيّر الإعدادات مثل الوضع الداكن ولون التمييز وحجم الخط واللغة. يشبه صفحة هبوط لمقهى محلي.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#EEF1EA;--surface:#FFFFFF;--ink:#1D2B23;--muted:#5C6B61;--line:#D5DBCF;--deep:#24402F;--on-deep:#F3F5EE;
+  --accent:#C98A0B;--on-accent:#1D2B23;--fs:1;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15201A;--surface:#1E2C24;--ink:#EAEFE6;--muted:#9FB0A4;--line:#2E4036;--deep:#0F1813;--on-deep:#EAEFE6}}
+:root[data-theme="dark"]{--bg:#15201A;--surface:#1E2C24;--ink:#EAEFE6;--muted:#9FB0A4;--line:#2E4036;--deep:#0F1813;--on-deep:#EAEFE6}
+:root[data-accent="green"]{--accent:#4E9A63;--on-accent:#fff}
+:root[data-accent="rose"]{--accent:#B8445E;--on-accent:#fff}
+html{height:auto;scroll-padding-top:env(safe-area-inset-top,0px);font-size:calc(100% * var(--fs));scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.75}
+html[lang="en"] body{line-height:1.6}
+h1,h2,h3{font-family:"Reem Kufi","IBM Plex Sans Arabic",system-ui,sans-serif;margin:0;line-height:1.2}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.brand{font-family:"Reem Kufi",sans-serif;font-weight:700;font-size:1.6rem;color:var(--ink);text-decoration:none}
+.brand span{color:var(--accent)}
+nav.links{display:flex;gap:20px}
+nav.links a{color:var(--muted);text-decoration:none;font-weight:500}
+nav.links a:hover{color:var(--ink)}
+.tools{display:flex;gap:8px}
+.ibtn{border:1px solid var(--line);background:var(--surface);border-radius:999px;height:42px;min-width:42px;padding:0 14px;display:flex;align-items:center;gap:6px;font-weight:500}
+.badge{background:var(--accent);color:var(--on-accent);border-radius:999px;font-size:.8rem;min-width:22px;height:22px;display:inline-grid;place-items:center;padding:0 6px}
+.hero{background:var(--deep);color:var(--on-deep);padding:72px 0 80px}
+.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:700}
+.hero p{max-width:34em;font-size:1.1rem;opacity:.88;margin:18px 0 28px}
+.cta{display:inline-block;background:var(--accent);color:var(--on-accent);border:0;border-radius:10px;padding:13px 26px;font-weight:600;text-decoration:none}
+.cup{aspect-ratio:1;max-width:340px;justify-self:center;width:100%}
+section{padding:64px 0}
+section h2{font-size:2rem;margin-bottom:8px}
+.sub{color:var(--muted);margin:0 0 28px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.tab{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 18px;font-weight:500}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.item h3{font-size:1.25rem}
+.item p{margin:0;color:var(--muted);font-size:.95rem;flex:1}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.price{font-weight:600;font-size:1.1rem}
+.add{border:1px solid var(--accent);background:transparent;color:var(--ink);border-radius:8px;padding:6px 16px;font-weight:600}
+.add:hover{background:var(--accent);color:var(--on-accent)}
+.story{background:var(--surface);border-block:1px solid var(--line)}
+.story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.story p{max-width:36em;margin:0 0 14px}
+.facts{display:grid;gap:14px;align-content:start}
+.fact{border-inline-start:4px solid var(--accent);padding:2px 14px}
+.fact b{display:block;font-family:"Reem Kufi",sans-serif;font-size:1.2rem}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.hours{width:100%;border-collapse:collapse}
+.hours td{padding:9px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:end;color:var(--muted)}
+footer{padding:28px 0 40px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+.panel{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(380px,100%);background:var(--surface);border-inline-start:1px solid var(--line);z-index:40;padding:calc(20px + env(safe-area-inset-top,0px)) 22px calc(20px + env(safe-area-inset-bottom,0px));overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:transform .25s,visibility .25s}
+[dir="rtl"] .panel{transform:translateX(-100%)}
+.panel.open{transform:none;visibility:visible}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;display:none}
+.scrim.on{display:block}
+.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.ph h2{font-size:1.5rem;margin:0}
+.grp{margin-bottom:22px}
+.grp>label,.grp>.lbl{display:block;font-weight:600;margin-bottom:8px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-width:70px;border:1px solid var(--line);background:transparent;border-radius:8px;padding:8px 10px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sw{width:46px!important;min-width:46px!important;flex:none!important;height:40px;padding:0!important}
+.cl{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.cl .q{display:flex;align-items:center;gap:8px}
+.q button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:transparent;padding:0}
+.total{display:flex;justify-content:space-between;font-weight:600;font-size:1.15rem;margin:18px 0}
+.note{background:var(--bg);border-radius:10px;padding:12px;margin-top:12px;font-size:.95rem}
+.empty{color:var(--muted)}
+@media(max-width:760px){
+  nav.links{display:none}
+  .hero{padding:44px 0 52px}
+  .hero .wrap,.story .wrap,.visit{grid-template-columns:1fr}
+  .cup{max-width:220px;order:-1}
+  section{padding:44px 0}
+  .ibtn .t{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top" data-i="brand">رند كافي<span>.</span></a>
+  <nav class="links"><a href="#menu" data-i="nav_menu">القائمة</a><a href="#story" data-i="nav_story">قصتنا</a><a href="#visit" data-i="nav_visit">زورونا</a></nav>
+  <div class="tools">
+    <button class="ibtn" id="openCart" aria-label="السلة" data-ia="cart">🛒 <span class="t" data-i="cart">السلة</span> <span class="badge" id="count">0</span></button>
+    <button class="ibtn" id="openSet" aria-label="الإعدادات" data-ia="settings">⚙ <span class="t" data-i="settings">الإعدادات</span></button>
+  </div>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+  <div>
+    <h1 data-i="hero_h">قهوة تُحمَّص في الصباح، وتُقدَّم قبل أن تبرد</h1>
+    <p data-i="hero_p">نحمّص حبوبنا يوميًا في المقهى، ونحضّر كل كوب على الطلب. اختر مشروبك واطلبه من هنا، أو مرّ علينا.</p>
+    <a class="cta" href="#menu" data-i="hero_cta">تصفح القائمة</a>
+  </div>
+  <svg class="cup" viewBox="0 0 200 200" aria-hidden="true">
+    <ellipse cx="100" cy="168" rx="78" ry="12" fill="#000" opacity=".25"/>
+    <path d="M38 78h112v46a50 50 0 0 1-50 50 50 50 0 0 1-50-50z" fill="#F3F5EE"/>
+    <path d="M150 90h14a20 20 0 0 1 0 40h-18" fill="none" stroke="#F3F5EE" stroke-width="10" stroke-linecap="round"/>
+    <ellipse cx="94" cy="78" rx="56" ry="11" fill="#C98A0B"/>
+    <ellipse cx="94" cy="78" rx="46" ry="7" fill="#5A3A1E"/>
+    <path d="M72 52c-8-10 8-14 0-26M96 54c-8-10 8-14 0-28M120 52c-8-10 8-14 0-26" fill="none" stroke="#F3F5EE" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+  </svg>
+</div></div>
+
+<section id="menu"><div class="wrap">
+  <h2 data-i="menu_h">القائمة</h2>
+  <p class="sub" data-i="menu_s">كل المشروبات تُحضَّر طازجة. الأسعار شاملة الضريبة.</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="menu" id="menuGrid"></div>
+</div></section>
+
+<section id="story" class="story"><div class="wrap">
+  <div>
+    <h2 data-i="story_h">من المحمصة إلى كوبك</h2>
+    <p data-i="story_p1">بدأنا بمحمصة صغيرة وفكرة بسيطة: القهوة الجيدة تحتاج وقتًا واهتمامًا لا أكثر. نختار حبوبنا من مزارع نعرف أصحابها.</p>
+    <p data-i="story_p2">نحمّص دفعات صغيرة كل يوم، ولا نبيع حبة مضى على تحميصها أكثر من أسبوعين.</p>
+  </div>
+  <div class="facts">
+    <div class="fact"><b data-i="f1t">تحميص يومي</b><span data-i="f1d">دفعات صغيرة كل صباح</span></div>
+    <div class="fact"><b data-i="f2t">حبوب من مزارع معروفة</b><span data-i="f2d">إثيوبيا وكولومبيا واليمن</span></div>
+    <div class="fact"><b data-i="f3t">تحضير على الطلب</b><span data-i="f3d">لا نحضّر مسبقًا ولا نعيد التسخين</span></div>
+  </div>
+</div></section>
+
+<section id="visit"><div class="wrap">
+  <h2 data-i="visit_h">زورونا</h2>
+  <p class="sub" data-i="visit_s">العنوان وساعات العمل أدناه. عدّلهما لتطابق مقهاك.</p>
+  <div class="visit">
+    <div><h3 data-i="addr_h">العنوان</h3><p data-i="addr">شارع التحلية، الدور الأرضي<br>الرياض</p></div>
+    <table class="hours"><tbody>
+      <tr><td data-i="d1">السبت – الأربعاء</td><td>7:00 – 23:00</td></tr>
+      <tr><td data-i="d2">الخميس – الجمعة</td><td>7:00 – 01:00</td></tr>
+    </tbody></table>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap" data-i="foot">© 2026 رند كافي. جميع الحقوق محفوظة.</div></footer>
+
+<div class="scrim" id="scrim"></div>
+
+<aside class="panel" id="setPanel" role="dialog" aria-modal="true" aria-labelledby="sh">
+  <div class="ph"><h2 id="sh" data-i="settings">الإعدادات</h2><button class="ibtn" data-close aria-label="إغلاق" data-ia="close">✕</button></div>
+  <div class="grp"><span class="lbl" data-i="s_lang">اللغة</span>
+    <div class="seg" data-group="lang"><button data-v="ar">العربية</button><button data-v="en">English</button></div></div>
+  <div class="grp"><span class="lbl" data-i="s_theme">المظهر</span>
+    <div class="seg" data-group="theme"><button data-v="auto" data-i="t_auto">تلقائي</button><button data-v="light" data-i="t_light">فاتح</button><button data-v="dark" data-i="t_dark">داكن</button></div></div>
+  <div class="grp"><span class="lbl" data-i="s_accent">لون التمييز</span>
+    <div class="seg" data-group="accent">
+      <button class="sw" data-v="saffron" style="background:#C98A0B" aria-label="زعفراني" data-ia="a1"></button>
+      <button class="sw" data-v="green" style="background:#4E9A63" aria-label="أخضر" data-ia="a2"></button>
+      <button class="sw" data-v="rose" style="background:#B8445E" aria-label="وردي" data-ia="a3"></button></div></div>
+  <div class="grp"><span class="lbl" data-i="s_size">حجم الخط</span>
+    <div class="seg" data-group="size"><button data-v="0.92" data-i="z_s">صغير</button><button data-v="1" data-i="z_m">متوسط</button><button data-v="1.12" data-i="z_l">كبير</button></div></div>
+  <button class="ibtn" id="reset" data-i="s_reset">إعادة الضبط</button>
+</aside>
+
+<aside class="panel" id="cartPanel" role="dialog" aria-modal="true" aria-labelledby="ch">
+  <div class="ph"><h2 id="ch" data-i="cart">السلة</h2><button class="ibtn" data-close aria-label="إغلاق" data-ia="close">✕</button></div>
+  <div id="cartBody"></div>
+</aside>
+
+<script>
+(function(){
+var D={
+ar:{brand:"رند كافي.",nav_menu:"القائمة",nav_story:"قصتنا",nav_visit:"زورونا",cart:"السلة",settings:"الإعدادات",close:"إغلاق",
+hero_h:"قهوة تُحمَّص في الصباح، وتُقدَّم قبل أن تبرد",hero_p:"نحمّص حبوبنا يوميًا في المقهى، ونحضّر كل كوب على الطلب. اختر مشروبك واطلبه من هنا، أو مرّ علينا.",hero_cta:"تصفح القائمة",
+menu_h:"القائمة",menu_s:"كل المشروبات تُحضَّر طازجة. الأسعار شاملة الضريبة.",
+story_h:"من المحمصة إلى كوبك",story_p1:"بدأنا بمحمصة صغيرة وفكرة بسيطة: القهوة الجيدة تحتاج وقتًا واهتمامًا لا أكثر. نختار حبوبنا من مزارع نعرف أصحابها.",story_p2:"نحمّص دفعات صغيرة كل يوم، ولا نبيع حبة مضى على تحميصها أكثر من أسبوعين.",
+f1t:"تحميص يومي",f1d:"دفعات صغيرة كل صباح",f2t:"حبوب من مزارع معروفة",f2d:"إثيوبيا وكولومبيا واليمن",f3t:"تحضير على الطلب",f3d:"لا نحضّر مسبقًا ولا نعيد التسخين",
+visit_h:"زورونا",visit_s:"العنوان وساعات العمل أدناه. عدّلهما لتطابق مقهاك.",addr_h:"العنوان",addr:"شارع التحلية، الدور الأرضي<br>الرياض",d1:"السبت – الأربعاء",d2:"الخميس – الجمعة",foot:"© 2026 رند كافي. جميع الحقوق محفوظة.",
+s_lang:"اللغة",s_theme:"المظهر",t_auto:"تلقائي",t_light:"فاتح",t_dark:"داكن",s_accent:"لون التمييز",s_size:"حجم الخط",z_s:"صغير",z_m:"متوسط",z_l:"كبير",s_reset:"إعادة الضبط",
+a1:"زعفراني",a2:"أخضر",a3:"وردي",cur:"ر.س",add:"أضف",total:"المجموع",order:"أرسل الطلب",empty:"السلة فارغة. أضف مشروبًا من القائمة.",
+done:"تم استلام طلبك. سنناديك عند جاهزيته.",tab_all:"الكل",tab_hot:"ساخن",tab_cold:"بارد",tab_bean:"حبوب"},
+en:{brand:"Rand Cafe.",nav_menu:"Menu",nav_story:"Our story",nav_visit:"Visit",cart:"Cart",settings:"Settings",close:"Close",
+hero_h:"Roasted this morning, served before it cools",hero_p:"We roast daily in the shop and make every cup to order. Pick your drink and order here, or drop by.",hero_cta:"Browse the menu",
+menu_h:"Menu",menu_s:"Every drink is made fresh. Prices include tax.",
+story_h:"From roaster to cup",story_p1:"We began with a small roaster and a simple idea: good coffee needs time and attention, nothing more. We buy from farms whose owners we know.",story_p2:"We roast small batches every day and never sell beans more than two weeks past roasting.",
+f1t:"Daily roasting",f1d:"Small batches every morning",f2t:"Beans from known farms",f2d:"Ethiopia, Colombia and Yemen",f3t:"Made to order",f3d:"Nothing pre-made, nothing reheated",
+visit_h:"Visit us",visit_s:"Address and hours below. Edit them to match your shop.",addr_h:"Address",addr:"Tahlia Street, ground floor<br>Riyadh",d1:"Saturday – Wednesday",d2:"Thursday – Friday",foot:"© 2026 Rand Cafe. All rights reserved.",
+s_lang:"Language",s_theme:"Appearance",t_auto:"Auto",t_light:"Light",t_dark:"Dark",s_accent:"Accent colour",s_size:"Text size",z_s:"Small",z_m:"Medium",z_l:"Large",s_reset:"Reset settings",
+a1:"Saffron",a2:"Green",a3:"Rose",cur:"SAR",add:"Add",total:"Total",order:"Send order",empty:"Your cart is empty. Add a drink from the menu.",
+done:"Order received. We’ll call your name when it’s ready.",tab_all:"All",tab_hot:"Hot",tab_cold:"Cold",tab_bean:"Beans"}
+};
+var M=[
+{id:1,c:"hot",p:14,n:["إسبريسو","Espresso"],d:["شوت مركّز من خلطة المنزل","A concentrated shot of our house blend"]},
+{id:2,c:"hot",p:18,n:["فلات وايت","Flat white"],d:["شوتان وحليب مبخّر بقوام ناعم","Double shot with silky steamed milk"]},
+{id:3,c:"hot",p:20,n:["قهوة سعودية بالهيل","Cardamom Saudi coffee"],d:["تحميص فاتح، هيل وزعفران","Light roast with cardamom and saffron"]},
+{id:4,c:"hot",p:22,n:["V60 مختصة","V60 pour-over"],d:["حبوب اليوم، تُحضَّر يدويًا","Today’s beans, brewed by hand"]},
+{id:5,c:"cold",p:21,n:["آيس لاتيه","Iced latte"],d:["إسبريسو وحليب بارد على الثلج","Espresso and cold milk over ice"]},
+{id:6,c:"cold",p:23,n:["كولد برو","Cold brew"],d:["منقوع ١٨ ساعة، ناعم وقليل الحموضة","Steeped 18 hours, smooth and low in acid"]},
+{id:7,c:"bean",p:58,n:["حبوب إثيوبيا ٢٥٠ غ","Ethiopia beans 250 g"],d:["نكهات زهرية وتوت","Floral notes with berries"]},
+{id:8,c:"bean",p:54,n:["حبوب كولومبيا ٢٥٠ غ","Colombia beans 250 g"],d:["كراميل وشوكولاتة","Caramel and chocolate"]}
+];
+var DEF={lang:"ar",theme:"auto",accent:"saffron",size:"1"};
+var S=Object.assign({},DEF),cart={},cat="all",root=document.documentElement;
+try{var raw=localStorage.getItem("habba-settings");if(raw){S=Object.assign({},DEF,JSON.parse(raw))}}catch(e){}
+function save(){try{localStorage.setItem("habba-settings",JSON.stringify(S))}catch(e){}}
+function t(k){return D[S.lang][k]}
+function li(){return S.lang==="ar"?0:1}
+function apply(){
+  root.lang=S.lang;root.dir=S.lang==="ar"?"rtl":"ltr";
+  if(S.theme==="auto")root.removeAttribute("data-theme");else root.setAttribute("data-theme",S.theme);
+  if(S.accent==="saffron")root.removeAttribute("data-accent");else root.setAttribute("data-accent",S.accent);
+  root.style.setProperty("--fs",S.size);
+  document.title=S.lang==="ar"?"رند كافي | قهوة مختصة":"Rand Cafe | Specialty coffee";
+  document.querySelectorAll("[data-i]").forEach(function(el){var k=el.getAttribute("data-i");if(el.classList.contains("brand")){el.innerHTML=t("brand").replace(".","<span>.</span>")}else if(k==="addr"){el.innerHTML=t(k)}else{el.textContent=t(k)}});
+  document.querySelectorAll("[data-ia]").forEach(function(el){el.setAttribute("aria-label",t(el.getAttribute("data-ia")))});
+  document.querySelectorAll(".seg").forEach(function(g){var v=S[g.getAttribute("data-group")];g.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-v")===v))})});
+  tabs();grid();renderCart();
+}
+function tabs(){
+  var el=document.getElementById("tabs");el.innerHTML="";
+  ["all","hot","cold","bean"].forEach(function(c){
+    var b=document.createElement("button");b.className="tab";b.textContent=t("tab_"+c);b.setAttribute("aria-pressed",String(cat===c));
+    b.onclick=function(){cat=c;tabs();grid()};el.appendChild(b)});
+}
+function grid(){
+  var g=document.getElementById("menuGrid");g.innerHTML="";
+  M.filter(function(m){return cat==="all"||m.c===cat}).forEach(function(m){
+    var a=document.createElement("article");a.className="item";
+    a.innerHTML="<h3></h3><p></p><div class='row'><span class='price'></span><button class='add'></button></div>";
+    a.querySelector("h3").textContent=m.n[li()];a.querySelector("p").textContent=m.d[li()];
+    a.querySelector(".price").textContent=m.p+" "+t("cur");
+    var b=a.querySelector(".add");b.textContent=t("add");b.onclick=function(){cart[m.id]=(cart[m.id]||0)+1;renderCart()};
+    g.appendChild(a)});
+}
+var placed=false;
+function renderCart(){
+  var n=0,tot=0,body=document.getElementById("cartBody");body.innerHTML="";
+  M.forEach(function(m){var q=cart[m.id]||0;if(!q)return;n+=q;tot+=q*m.p;
+    var r=document.createElement("div");r.className="cl";
+    r.innerHTML="<span></span><span class='q'><button aria-label='-'>−</button><b></b><button aria-label='+'>+</button></span>";
+    r.firstChild.textContent=m.n[li()];r.querySelector("b").textContent=q;
+    var bs=r.querySelectorAll("button");
+    bs[0].onclick=function(){cart[m.id]--;if(!cart[m.id])delete cart[m.id];renderCart()};
+    bs[1].onclick=function(){cart[m.id]++;renderCart()};
+    body.appendChild(r)});
+  document.getElementById("count").textContent=n;
+  if(!n){var p=document.createElement("p");p.className="empty";p.textContent=placed?t("done"):t("empty");body.appendChild(p);return}
+  var T=document.createElement("div");T.className="total";T.innerHTML="<span></span><span></span>";
+  T.children[0].textContent=t("total");T.children[1].textContent=tot+" "+t("cur");body.appendChild(T);
+  var o=document.createElement("button");o.className="cta";o.style.width="100%";o.textContent=t("order");
+  o.onclick=function(){cart={};placed=true;renderCart()};body.appendChild(o);
+}
+var scrim=document.getElementById("scrim"),panels=document.querySelectorAll(".panel"),last=null;
+function open(id,btn){panels.forEach(function(p){p.classList.remove("open")});document.getElementById(id).classList.add("open");scrim.classList.add("on");last=btn;if(id==="cartPanel")placed=false&&placed;document.getElementById(id).querySelector("[data-close]").focus()}
+function close(){panels.forEach(function(p){p.classList.remove("open")});scrim.classList.remove("on");placed=false;renderCart();if(last)last.focus()}
+document.getElementById("openSet").onclick=function(){open("setPanel",this)};
+document.getElementById("openCart").onclick=function(){open("cartPanel",this)};
+scrim.onclick=close;
+document.querySelectorAll("[data-close]").forEach(function(b){b.onclick=close});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
+document.querySelectorAll(".seg").forEach(function(g){g.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;S[g.getAttribute("data-group")]=b.getAttribute("data-v");save();apply()})});
+document.getElementById("reset").onclick=function(){S=Object.assign({},DEF);save();apply()};
+apply();
+})();
+</script>
+</body>
+</html>
